@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-success text-white rounded-top-4">
+                <h3 class="mb-0"><i class="fas fa-graduation-cap me-2"></i> ចុះឈ្មោះក្នុងវគ្គបណ្តុះបណ្តាល</h3>
+                <p class="mb-0 mt-2">ឪពុកម្តាយ: <strong>{{ parent.name }}</strong></p>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">ជ្រើសរើសផែនការ</label>
+                        <select class="form-select" name="plan_id" required>
+                            <option value="">-- ជ្រើសរើស --</option>
+                            {% for plan in plans %}
+                            <option value="{{ plan.id }}">{{ plan.name }} ({{ plan.code }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">ជ្រើសរើសវគ្គបណ្តុះបណ្តាល</label>
+                        <select class="form-select" name="training_id" required>
+                            <option value="">-- ជ្រើសរើស --</option>
+                            {% for training in trainings %}
+                            <option value="{{ training.id }}">{{ training.name }} (កម្រិត {{ training.level }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success px-4">
+                            <i class="fas fa-save me-2"></i> ចុះឈ្មោះ
+                        </button>
+                        <a href="/parent/{{ parent.id }}" class="btn btn-secondary px-4">
+                            <i class="fas fa-times me-2"></i> បោះបង់
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

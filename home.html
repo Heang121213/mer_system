@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="position-relative overflow-hidden border-0 p-5 mb-5 shadow-sm rounded-4" 
+     style="background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.5);">
+    <i class="fa-solid fa-chalkboard-user position-absolute opacity-10 text-primary" style="font-size: 14rem; right: -20px; bottom: -60px; transform: rotate(-15deg);"></i>
+    <div class="position-relative z-1" style="color: #1e3a8a;">
+        <h2 class="fw-bold mb-2">
+            <span class="text-kh">សួស្តី! ស្វាគមន៍មកកាន់ប្រព័ន្ធ KMW 👋</span>
+            <span class="text-en">Hello! Welcome to the KMW System 👋</span>
+        </h2>
+        <p class="fs-5 opacity-75 mb-0 fw-medium">
+            <span class="text-kh">ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យមាតាបិតា</span>
+            <span class="text-en">Parent Data Management System</span>
+        </p>
+        <p class="mt-4 mb-0 small fw-bold" style="color: #3b82f6;">
+            <i class="fa-regular fa-calendar-days me-2"></i>{{ current_date }}
+        </p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    {% for stat in [('សរុបមាតាបិតា', 'Total Parents', total_parents, 'users', 'success'), 
+                      ('ប្រុស', 'Male', male_count, 'mars', 'primary'), 
+                      ('ស្រី', 'Female', female_count, 'venus', 'danger')] %}
+    <div class="col-md-4">
+        <div class="card h-100 d-flex flex-row align-items-center p-4 rounded-4 border-0 shadow-sm hover-lift">
+            <div class="bg-{{ stat[4] }} bg-opacity-10 text-{{ stat[4] }} rounded-4 d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                <i class="fa-solid fa-{{ stat[3] }}"></i>
+            </div>
+            <div>
+                <p class="text-muted mb-1 fs-6 fw-medium text-uppercase" style="letter-spacing: 0.5px;">
+                    <span class="text-kh">{{ stat[0] }}</span>
+                    <span class="text-en">{{ stat[1] }}</span>
+                </p>
+                <h3 class="fw-bold mb-0 text-dark">{{ stat[2] }}</h3>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center">
+        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+            <i class="fa-solid fa-folder-tree fs-5"></i>
+        </div>
+        <h4 class="fw-bold text-dark mb-0">
+            <span class="text-kh">ជ្រើសរើសផែនការ</span>
+            <span class="text-en">Select a Plan Workspace</span>
+        </h4>
+    </div>
+    <a href="/add_plan" class="btn btn-primary rounded-pill px-4 py-2 fw-medium shadow-sm hover-lift">
+        <i class="fa-solid fa-plus me-2"></i>
+        <span class="text-kh">បន្ថែមផែនការ</span>
+        <span class="text-en">New Plan</span>
+    </a>
+</div>
+
+<div class="row g-4">
+    {% for item in plan_data %}
+    <div class="col-md-4">
+        <a href="/plan/{{ item.plan.id }}" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-lift">
+                <div class="card-header border-bottom border-light pt-4 pb-3 px-4 bg-transparent d-flex align-items-center">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-3 d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <h5 class="fw-bold mb-0 text-dark">{{ item.plan.name }}</h5>
+                </div>
+                <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                    <div class="text-muted fw-medium d-flex align-items-center">
+                        <i class="fa-solid fa-users me-2 text-secondary opacity-50"></i> 
+                        <span class="text-kh">មាតាបិតា</span>
+                        <span class="text-en">Parents</span>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-0">{{ item.count }}</h3>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-4 d-flex justify-content-between align-items-end">
+    <div>
+        <a href="{% if plan_id %}/plan/{{ plan_id }}{% else %}/{% endif %}" class="text-decoration-none text-muted mb-2 d-inline-block hover-text-primary">
+            <i class="fa-solid fa-arrow-left me-1"></i> 
+            <span class="text-kh">ត្រឡប់ក្រោយ</span>
+            <span class="text-en">Back</span>
+        </a>
+        <h2 class="fw-bold text-dark">
+            <i class="fa-solid fa-chart-bar text-primary me-2"></i> 
+            <span class="text-kh">វិភាគសំណួរ</span>
+            <span class="text-en">Item Analysis</span>
+        </h2>
+        <p class="text-muted mb-0">
+            <span class="text-kh">ចំនួនមាតាបិតាសរុបដែលបានធ្វើតេស្ត:</span>
+            <span class="text-en">Total parents who completed the test:</span>
+            <strong class="text-dark">{{ total_tests }}</strong>
+        </p>
+    </div>
+    
+    <div class="btn-group shadow-sm" role="group">
+        <a href="/question_analysis?type=pre_test{% if plan_id %}&plan_id={{ plan_id }}{% endif %}" 
+           class="btn {% if test_type == 'pre_test' %}btn-primary{% else %}btn-outline-primary bg-white{% endif %} fw-medium px-4">
+            Pre-Test
+        </a>
+        <a href="/question_analysis?type=post_test{% if plan_id %}&plan_id={{ plan_id }}{% endif %}" 
+           class="btn {% if test_type == 'post_test' %}btn-success{% else %}btn-outline-success bg-white{% endif %} fw-medium px-4">
+            Post-Test
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for question in questions %}
+    {% set q_idx = loop.index0 %}
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-bottom-0 pt-4 pb-3 px-4 rounded-top-4">
+                <h6 class="fw-bold text-dark mb-0 lh-base">
+                    {{ loop.index }}. 
+                    <span class="text-kh">{{ question.kh_text }}</span>
+                    <span class="text-en">{% if question.en_text %}{{ question.en_text }}{% else %}{{ question.kh_text }}{% endif %}</span>
+                </h6>
+            </div>
+            <div class="card-body p-4">
+                
+                {% set labels = ['ក', 'ខ', 'គ', 'ឃ', 'ង'] %}
+                
+                {% for opt_idx, option in enumerate(question.options) %}
+                    {% set count = stats[q_idx][opt_idx] %}
+                    {% set percentage = (count / total_tests * 100) | round | int if total_tests > 0 else 0 %}
+                    
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small fw-medium {% if option.correct == 1 %}text-success{% else %}text-muted{% endif %}" style="max-width: 80%;">
+                                {{ labels[opt_idx] }}) 
+                                <span class="text-kh">{{ option.text.split(') ')[-1][:45] }}{% if option.text|length > 45 %}...{% endif %}</span>
+                                <span class="text-en">{% if option.en_text %}{{ option.en_text.split(') ')[-1][:45] }}{% else %}{{ option.text.split(') ')[-1][:45] }}{% endif %}...</span>
+                                
+                                {% if option.correct == 1 %}<i class="fa-solid fa-check-circle ms-1"></i>{% endif %}
+                            </span>
+                            <span class="small fw-bold text-dark">
+                                {{ count }} <span class="text-kh">នាក់</span><span class="text-en">people</span> ({{ percentage }}%)
+                            </span>
+                        </div>
+                        <div class="progress rounded-pill" style="height: 8px; background-color: #f1f5f9;">
+                            <div class="progress-bar {% if option.correct == 1 %}bg-success{% else %}bg-secondary opacity-50{% endif %} rounded-pill" 
+                                 role="progressbar" 
+                                 style="width: {{ percentage }}%">
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

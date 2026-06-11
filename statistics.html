@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="mb-4">📈 Program Statistics</h1>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h4>Demographics</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Total Parents:</strong> {{ total_parents }}</p>
+                        <p><strong>Male:</strong> {{ male_count }} ({{ (male_count/total_parents*100)|int if total_parents else 0 }}%)</p>
+                        <p><strong>Female:</strong> {{ female_count }} ({{ (female_count/total_parents*100)|int if total_parents else 0 }}%)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h4>Test Scores</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Average Pre-test:</strong> {{ "%.1f"|format(avg_pre_score) }}/16</p>
+                        <p><strong>Average Post-test:</strong> {{ "%.1f"|format(avg_post_score) }}/16</p>
+                        <p><strong>Improvement:</strong> 
+                            {% if avg_post_score > avg_pre_score %}
+                                +{{ "%.1f"|format(avg_post_score - avg_pre_score) }}
+                            {% elif avg_post_score < avg_pre_score %}
+                                {{ "%.1f"|format(avg_post_score - avg_pre_score) }}
+                            {% else %}
+                                0
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-white">
+                        <h4>Risk Distribution</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><span class="badge bg-success">Low Risk:</span> {{ risk_distribution['Low Risk'] }}</p>
+                        <p><span class="badge bg-info">Medium Risk:</span> {{ risk_distribution['Medium Risk'] }}</p>
+                        <p><span class="badge bg-warning">High Risk:</span> {{ risk_distribution['High Risk'] }}</p>
+                        <p><span class="badge bg-danger">Very High Risk:</span> {{ risk_distribution['Very High Risk'] }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h4>Export Data</h4>
+            </div>
+            <div class="card-body">
+                <a href="/export_data" class="btn btn-success">📥 Export All Data to Excel</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

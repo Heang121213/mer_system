@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="p-4 bg-white rounded-4 shadow-sm">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="display-5 fw-bold">សួស្តី! <i class="fas fa-hand-peace"></i></h1>
+                        <p class="lead">ស្វាគមន៍មកកាន់ប្រព័ន្ធគ្រប់គ្រងមាតាបិតា KMW</p>
+                        <p class="text-muted">ថ្ងៃនេះ: {{ now.strftime('%A, %d %B %Y') if now else '០៩ មិថុនា ២០២៦' }}</p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <i class="fas fa-chalkboard-user fa-4x text-success opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card p-3 bg-white rounded-4 shadow-sm border-start border-4 border-success">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-success bg-opacity-10 p-3 rounded-3">
+                        <i class="fas fa-users fa-2x text-success"></i>
+                    </div>
+                    <div>
+                        <h2 class="mb-0 fw-bold">{{ total_parents }}</h2>
+                        <p class="text-muted mb-0">សរុបមាតាបិតា</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card p-3 bg-white rounded-4 shadow-sm border-start border-4 border-primary">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-3">
+                        <i class="fas fa-mars fa-2x text-primary"></i>
+                    </div>
+                    <div>
+                        <h2 class="mb-0 fw-bold">{{ male_count }}</h2>
+                        <p class="text-muted mb-0">ប្រុស</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card p-3 bg-white rounded-4 shadow-sm border-start border-4 border-danger">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-danger bg-opacity-10 p-3 rounded-3">
+                        <i class="fas fa-venus fa-2x text-danger"></i>
+                    </div>
+                    <div>
+                        <h2 class="mb-0 fw-bold">{{ female_count }}</h2>
+                        <p class="text-muted mb-0">ស្រី</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card p-3 bg-white rounded-4 shadow-sm border-start border-4 border-warning">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="bg-warning bg-opacity-10 p-3 rounded-3">
+                        <i class="fas fa-file-signature fa-2x text-warning"></i>
+                    </div>
+                    <div>
+                        <h2 class="mb-0 fw-bold">{{ pre_test_count }}</h2>
+                        <p class="text-muted mb-0">បានប្រលងរួច</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plan Statistics -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-success text-white rounded-top-4">
+                    <h4 class="mb-0"><i class="fas fa-map me-2"></i> ស្ថិតិតាមផែនការ</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for stat in plan_stats %}
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 rounded-3 text-white" style="background: {% if stat.plan.code == 'PLAN_KMW' %}linear-gradient(135deg, #1b5e20, #2e7d32){% elif stat.plan.code == 'PLAN_UNICEF' %}linear-gradient(135deg, #1565c0, #1976d2){% else %}linear-gradient(135deg, #e65100, #f57c00){% endif %};">
+                                <h5 class="mb-2">{{ stat.plan.name }}</h5>
+                                <p class="mb-0">
+                                    <i class="fas fa-users me-1"></i> 
+                                    <strong>{{ stat.count }}</strong> មាតាបិតា
+                                </p>
+                                <p class="mb-0 small">{{ stat.plan.code }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <hr>
+                    <div class="row text-center">
+                        <div class="col-md-6">
+                            <h3>{{ total_enrolled }}</h3>
+                            <p class="text-muted">បានចុះឈ្មោះសរុប</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>{{ total_completed }}</h3>
+                            <p class="text-muted">បានបញ្ចប់វគ្គ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <a href="/add_parent" class="text-decoration-none">
+                <div class="card text-center p-3 h-100 shadow-sm">
+                    <i class="fas fa-plus-circle fa-3x text-success mb-2"></i>
+                    <h5>បន្ថែមមាតាបិតា</h5>
+                    <p class="text-muted small">ចុះឈ្មោះមាតាបិតាថ្មី</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="/parents" class="text-decoration-none">
+                <div class="card text-center p-3 h-100 shadow-sm">
+                    <i class="fas fa-list-alt fa-3x text-primary mb-2"></i>
+                    <h5>បញ្ជីមាតាបិតា</h5>
+                    <p class="text-muted small">គ្រប់គ្រងទិន្នន័យ</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="/plans" class="text-decoration-none">
+                <div class="card text-center p-3 h-100 shadow-sm">
+                    <i class="fas fa-map fa-3x text-info mb-2"></i>
+                    <h5>ផែនការ</h5>
+                    <p class="text-muted small">គ្រប់គ្រងផែនការ KMW, UNICEF</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="/all_summaries" class="text-decoration-none">
+                <div class="card text-center p-3 h-100 shadow-sm">
+                    <i class="fas fa-chart-bar fa-3x text-warning mb-2"></i>
+                    <h5>របាយការណ៍</h5>
+                    <p class="text-muted small">វិភាគលទ្ធផល</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

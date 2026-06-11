@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        
+        <div class="mb-4">
+            <a href="/training_progress/{{ enrollment.id }}" class="text-decoration-none text-muted mb-3 d-inline-block hover-text-primary">
+                <i class="fa-solid fa-arrow-left me-1"></i> 
+                <span class="text-kh">ត្រឡប់ក្រោយ</span>
+                <span class="text-en">Back</span>
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-primary text-white pt-4 pb-3 px-4 rounded-top-4 d-flex align-items-center">
+                <div class="bg-white bg-opacity-25 text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                    <i class="fa-solid fa-clipboard-user fs-5"></i>
+                </div>
+                <div>
+                    <h4 class="mb-0 fw-bold">
+                        <span class="text-kh">កត់ត្រាវត្តមាន</span>
+                        <span class="text-en">Record Attendance</span>
+                    </h4>
+                </div>
+            </div>
+            
+            <div class="card-body p-4 p-md-5">
+                <form method="POST">
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">
+                                <span class="text-kh">ជំនួបទី</span>
+                                <span class="text-en">Session Number</span>
+                            </label>
+                            <input type="number" class="form-control form-control-lg bg-light border-0" name="session_number" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">
+                                <span class="text-kh">កាលបរិច្ឆេទ</span>
+                                <span class="text-en">Date</span>
+                            </label>
+                            <input type="date" class="form-control form-control-lg bg-light border-0" name="session_date" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 p-4 rounded-4" style="background-color: #f8fafc; border: 1px solid #e2e8f0;">
+                        <label class="form-label fw-bold d-block mb-3 fs-5">
+                            <span class="text-kh">វត្តមាន</span>
+                            <span class="text-en">Attendance Status</span>
+                        </label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="status" value="present" id="statusPresent" checked>
+                            <label class="form-check-label text-success fw-bold cursor-pointer" for="statusPresent">
+                                <i class="fa-solid fa-check me-1"></i> 
+                                <span class="text-kh">មានវត្តមាន</span>
+                                <span class="text-en">Present</span>
+                            </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="status" value="absent" id="statusAbsent">
+                            <label class="form-check-label text-danger fw-bold cursor-pointer" for="statusAbsent">
+                                <i class="fa-solid fa-xmark me-1"></i> 
+                                <span class="text-kh">អវត្តមាន</span>
+                                <span class="text-en">Absent</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-5 p-4 rounded-4" style="background-color: #eff6ff; border: 1px solid #bfdbfe;">
+                        <label class="form-label fw-bold text-primary mb-3 fs-5">
+                            <i class="fa-solid fa-bullhorn me-2"></i> 
+                            <span class="text-kh">បានផ្សព្វផ្សាយបន្ត</span>
+                            <span class="text-en">Information Shared</span>
+                        </label>
+                        <div class="row g-3">
+                            <div class="col-4">
+                                <label class="fw-medium mb-1">
+                                    <span class="text-kh">សរុប</span><span class="text-en">Total</span>
+                                </label>
+                                <input type="number" class="form-control" name="shared_info_total" value="0">
+                            </div>
+                            <div class="col-4">
+                                <label class="fw-medium text-danger mb-1">
+                                    <span class="text-kh">ស្រី</span><span class="text-en">Female</span>
+                                </label>
+                                <input type="number" class="form-control" name="shared_info_female" value="0">
+                            </div>
+                            <div class="col-4">
+                                <label class="fw-medium text-primary mb-1">
+                                    <span class="text-kh">ប្រុស</span><span class="text-en">Male</span>
+                                </label>
+                                <input type="number" class="form-control" name="shared_info_male" value="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary px-5 py-3 fw-bold w-100 rounded-3 shadow-sm hover-lift">
+                        <i class="fa-solid fa-save me-2"></i> 
+                        <span class="text-kh">រក្សាទុក</span>
+                        <span class="text-en">Save Attendance</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .cursor-pointer { cursor: pointer; }
+    .hover-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .hover-lift:hover { transform: translateY(-2px); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important; }
+    .hover-text-primary:hover { color: #0d6efd !important; }
+</style>
+{% endblock %}

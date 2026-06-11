@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-header bg-success text-white rounded-top-4">
+        <h3 class="mb-0"><i class="fas fa-children me-2"></i> ទិន្នន័យកុមារក្នុងបន្ទុក</h3>
+        <p class="mb-0 mt-2">ឪពុកម្តាយ: <strong>{{ parent.name }}</strong></p>
+    </div>
+    <div class="card-body p-4">
+        <form method="POST">
+            <h4 class="text-success mb-3"><i class="fas fa-heart me-2"></i> កូនៗរបស់ឪពុកម្តាយ</h4>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label">កូនអាយុ ០-៥ ឆ្នាំ (គ្មានពិការភាព)</label>
+                    <input type="number" class="form-control" name="age_0_5_no_dis_total" value="{{ child_data.age_0_5_no_dis_total if child_data else 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">កូនអាយុ ៦-១២ ឆ្នាំ (គ្មានពិការភាព)</label>
+                    <input type="number" class="form-control" name="age_6_12_no_dis_total" value="{{ child_data.age_6_12_no_dis_total if child_data else 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">កូនអាយុ ១៣-១៨ ឆ្នាំ (គ្មានពិការភាព)</label>
+                    <input type="number" class="form-control" name="age_13_18_no_dis_total" value="{{ child_data.age_13_18_no_dis_total if child_data else 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">កូនអាយុ ០-៥ ឆ្នាំ (មានពិការភាព)</label>
+                    <input type="number" class="form-control" name="age_0_5_w_dis_total" value="{{ child_data.age_0_5_w_dis_total if child_data else 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">កូនអាយុ ៦-១២ ឆ្នាំ (មានពិការភាព)</label>
+                    <input type="number" class="form-control" name="age_6_12_w_dis_total" value="{{ child_data.age_6_12_w_dis_total if child_data else 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">កូនអាយុ ១៣-១៨ ឆ្នាំ (មានពិការភាព)</label>
+                    <input type="number" class="form-control" name="age_13_18_w_dis_total" value="{{ child_data.age_13_18_w_dis_total if child_data else 0 }}">
+                </div>
+            </div>
+            
+            <h4 class="text-info mb-3 mt-4"><i class="fas fa-hand-holding-heart me-2"></i> កុមារជាសាច់ញាតិក្នុងបន្ទុក</h4>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">សាច់ញាតិអាយុ ០-៥ ឆ្នាំ (គ្មានពិការភាព)</label>
+                    <input type="number" class="form-control" name="rel_0_5_no_dis_total" value="{{ child_data.rel_0_5_no_dis_total if child_data else 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">សាច់ញាតិអាយុ ៦-១២ ឆ្នាំ (គ្មានពិការភាព)</label>
+                    <input type="number" class="form-control" name="rel_6_12_no_dis_total" value="{{ child_data.rel_6_12_no_dis_total if child_data else 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">សាច់ញាតិអាយុ ១៣-១៨ ឆ្នាំ (គ្មានពិការភាព)</label>
+                    <input type="number" class="form-control" name="rel_13_18_no_dis_total" value="{{ child_data.rel_13_18_no_dis_total if child_data else 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">សាច់ញាតិអាយុ ០-៥ ឆ្នាំ (មានពិការភាព)</label>
+                    <input type="number" class="form-control" name="rel_0_5_w_dis_total" value="{{ child_data.rel_0_5_w_dis_total if child_data else 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">សាច់ញាតិអាយុ ៦-១២ ឆ្នាំ (មានពិការភាព)</label>
+                    <input type="number" class="form-control" name="rel_6_12_w_dis_total" value="{{ child_data.rel_6_12_w_dis_total if child_data else 0 }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">សាច់ញាតិអាយុ ១៣-១៨ ឆ្នាំ (មានពិការភាព)</label>
+                    <input type="number" class="form-control" name="rel_13_18_w_dis_total" value="{{ child_data.rel_13_18_w_dis_total if child_data else 0 }}">
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success px-5 py-2">
+                    <i class="fas fa-save me-2"></i> រក្សាទុក
+                </button>
+                <a href="/parent/{{ parent.id }}" class="btn btn-secondary px-4 py-2">
+                    <i class="fas fa-arrow-left me-2"></i> ត្រឡប់ក្រោយ
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

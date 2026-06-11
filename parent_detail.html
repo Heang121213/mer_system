@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{% if parent.plan_id %}/plan/{{ parent.plan_id }}{% else %}/parents{% endif %}" class="text-decoration-none text-muted mb-3 d-inline-block hover-text-primary">
+        <i class="fa-solid fa-arrow-left me-1"></i> ត្រឡប់ក្រោយ (Back)
+    </a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        
+        <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex align-items-center mb-4 pb-3 border-bottom">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle d-flex align-items-center justify-content-center me-4" style="width: 72px; height: 72px;">
+                        <i class="fa-solid fa-user-tie fs-2"></i>
+                    </div>
+                    <div>
+                        <h2 class="fw-bold text-dark mb-1">{{ parent.name }}</h2>
+                        <div class="d-flex gap-3 text-muted small">
+                            <span><i class="fa-solid fa-hashtag me-1"></i> ID: {{ parent.id }}</span>
+                            <span><i class="fa-regular fa-calendar-plus me-1"></i> ចូលរួម: {{ parent.year_joined or '-' }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-dark mb-3"><i class="fa-regular fa-address-card text-muted me-2"></i> ព័ត៌មានផ្ទាល់ខ្លួន</h6>
+                        <ul class="list-unstyled mb-0 text-muted">
+                            <li class="mb-2"><strong class="text-dark">ភេទ:</strong> {{ parent.gender or '-' }}</li>
+                            <li class="mb-2"><strong class="text-dark">អាយុ:</strong> {{ parent.age or '-' }} ឆ្នាំ</li>
+                            <li class="mb-2"><strong class="text-dark">តួនាទី:</strong> {{ parent.role or '-' }}</li>
+                            <li><strong class="text-dark">លេខទូរស័ព្ទ:</strong> {{ parent.phone or '-' }}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-location-dot text-muted me-2"></i> អាសយដ្ឋាន</h6>
+                        <ul class="list-unstyled mb-0 text-muted">
+                            <li class="mb-2"><strong class="text-dark">ភូមិ:</strong> {{ parent.village or '-' }}</li>
+                            <li class="mb-2"><strong class="text-dark">ឃុំ/សង្កាត់:</strong> {{ parent.commune or '-' }}</li>
+                            <li class="mb-2"><strong class="text-dark">ស្រុក/ខណ្ឌ:</strong> {{ parent.district or '-' }}</li>
+                            <li><strong class="text-dark">ខេត្ត/ក្រុង:</strong> {{ parent.province or '-' }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white overflow-hidden">
+            <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <div class="bg-info bg-opacity-10 text-info rounded-3 d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                        <i class="fa-solid fa-children fs-5"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold text-dark mb-0">ទិន្នន័យកុមារ (Children Data)</h5>
+                        <p class="text-muted small mb-0">គ្រប់គ្រងចំនួនកុមារក្នុងបន្ទុក</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('children_data', parent_id=parent.id) }}" class="btn btn-outline-info rounded-pill px-4 fw-medium">
+                    <i class="fa-solid fa-pen-to-square me-1"></i> កែប្រែទិន្នន័យ
+                </a>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white">
+            <div class="card-header bg-white border-bottom pt-4 pb-3 px-4 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold text-dark mb-0"><i class="fa-solid fa-graduation-cap text-primary me-2"></i> វគ្គបណ្តុះបណ្តាល</h5>
+                <a href="{{ url_for('enroll_parent', parent_id=parent.id) }}" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm">
+                    <i class="fa-solid fa-plus me-1"></i> ចុះឈ្មោះវគ្គថ្មី
+                </a>
+            </div>
+            <div class="card-body p-4">
+                {% if enrollments %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 border-light">
+                            <tbody>
+                                {% for enr in enrollments %}
+                                <tr>
+                                    <td class="ps-0">
+                                        <h6 class="fw-bold text-dark mb-1">{{ enr.training.name }}</h6>
+                                        <span class="text-muted small">{{ enr.plan.name }}</span>
+                                    </td>
+                                    <td>
+                                        {% set pct = ((enr.sessions_attended / enr.total_sessions) * 100) | round | int if enr.total_sessions > 0 else 0 %}
+                                        <div class="d-flex align-items-center mb-1">
+                                            <span class="small fw-medium text-dark me-2">វឌ្ឍនភាព: {{ pct }}%</span>
+                                            <span class="small text-muted">({{ enr.sessions_attended }}/{{ enr.total_sessions }})</span>
+                                        </div>
+                                        <div class="progress" style="height: 6px;">
+                                            <div class="progress-bar bg-success" style="width: {{ pct }}%"></div>
+                                        </div>
+                                    </td>
+                                    <td class="text-end pe-0">
+                                        {% if enr.status == 'completed' %}
+                                            <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2 border border-success border-opacity-25">បានបញ្ចប់</span>
+                                        {% else %}
+                                            <a href="{{ url_for('training_progress', enrollment_id=enr.id) }}" class="btn btn-sm btn-light border text-primary fw-medium rounded-pill px-3 hover-lift">
+                                                បើកមើល <i class="fa-solid fa-arrow-right ms-1"></i>
+                                            </a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4 text-muted">
+                        <i class="fa-solid fa-book-open-reader fs-3 mb-2 opacity-50"></i>
+                        <p class="mb-0">មិនទាន់មានចុះឈ្មោះវគ្គបណ្តុះបណ្តាលនៅឡើយទេ។</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 bg-white sticky-top" style="top: 2rem;">
+            <div class="card-header bg-white border-bottom pt-4 pb-3 px-4">
+                <h5 class="fw-bold text-dark mb-0"><i class="fa-solid fa-clipboard-list text-warning me-2"></i> មជ្ឈមណ្ឌលតេស្ត</h5>
+            </div>
+            
+            <div class="card-body p-4">
+                <p class="text-muted small mb-4">ជ្រើសរើសតេស្តខាងក្រោមដើម្បីវាយតម្លៃចំណេះដឹងរបស់មាតាបិតា។</p>
+                
+                <div class="d-grid gap-3">
+                    <a href="{{ url_for('pre_test', parent_id=parent.id) }}" class="btn text-start p-3 rounded-4 border hover-lift bg-primary bg-opacity-10 text-primary d-flex align-items-center">
+                        <div class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm me-3" style="width: 40px; height: 40px;">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <div class="lh-sm">
+                            <span class="fw-bold d-block">តេស្តមុនវគ្គ</span>
+                            <small class="opacity-75">Pre-Training Test</small>
+                        </div>
+                    </a>
+
+                    <a href="{{ url_for('post_test', parent_id=parent.id) }}" class="btn text-start p-3 rounded-4 border hover-lift bg-success bg-opacity-10 text-success d-flex align-items-center">
+                        <div class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm me-3" style="width: 40px; height: 40px;">
+                            <i class="fa-solid fa-file-circle-check"></i>
+                        </div>
+                        <div class="lh-sm">
+                            <span class="fw-bold d-block">តេស្តក្រោយវគ្គ</span>
+                            <small class="opacity-75">Post-Training Test</small>
+                        </div>
+                    </a>
+
+                    <a href="{{ url_for('summary_test', parent_id=parent.id) }}" class="btn text-start p-3 rounded-4 border hover-lift bg-warning bg-opacity-10 text-warning-emphasis d-flex align-items-center">
+                        <div class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm me-3" style="width: 40px; height: 40px;">
+                            <i class="fa-solid fa-chart-simple text-warning"></i>
+                        </div>
+                        <div class="lh-sm">
+                            <span class="fw-bold d-block">តេស្តសង្ខេប</span>
+                            <small class="opacity-75">Summary Test</small>
+                        </div>
+                    </a>
+
+                    <hr class="text-muted opacity-25 my-2">
+
+                    <a href="{{ url_for('summary_report', parent_id=parent.id) }}" class="btn text-start p-3 rounded-4 border hover-lift bg-light text-dark d-flex align-items-center">
+                        <div class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm border me-3" style="width: 40px; height: 40px;">
+                            <i class="fa-solid fa-file-invoice text-dark"></i>
+                        </div>
+                        <div class="lh-sm">
+                            <span class="fw-bold d-block">របាយការណ៍សង្ខេប</span>
+                            <small class="text-muted">View Final Report</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="card-footer bg-light border-top-0 rounded-bottom-4 p-4 text-center">
+                <a href="{{ url_for('delete_parent', parent_id=parent.id) }}" class="text-danger small text-decoration-none fw-medium" onclick="return confirm('តើអ្នកពិតជាចង់លុបទិន្នន័យមាតាបិតានេះមែនទេ? (Are you sure you want to delete this parent?)');">
+                    <i class="fa-regular fa-trash-can me-1"></i> លុបទិន្នន័យមាតាបិតា
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-lift { 
+        transition: transform 0.2s ease, box-shadow 0.2s ease; 
+    }
+    .hover-lift:hover { 
+        transform: translateY(-3px); 
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05) !important; 
+        border-color: transparent !important;
+    }
+    .hover-text-primary:hover {
+        color: #0d6efd !important;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center pb-5 mb-5">
+    <div class="col-lg-8">
+        
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+            <div class="card-body p-4 bg-primary text-white">
+                <h3 class="fw-bold mb-2">
+                    <span class="text-kh">តេស្តមុនវគ្គបណ្តុះបណ្តាល</span>
+                    <span class="text-en">Pre-Training Test</span>
+                </h3>
+                <div class="d-flex gap-3 small fw-medium opacity-75">
+                    <span><i class="fa-regular fa-user me-1"></i> {{ parent.name }}</span>
+                    <span><i class="fa-solid fa-venus-mars me-1"></i> {{ parent.gender or '-' }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4 p-4 text-primary">
+            <div class="d-flex align-items-start">
+                <i class="fa-solid fa-circle-info fs-5 me-3 mt-1"></i>
+                <div>
+                    <h6 class="fw-bold mb-1">Instructions:</h6>
+                    <p class="mb-0 small">Please read each question carefully and select the correct answers.</p>
+                </div>
+            </div>
+        </div>
+
+        <form method="POST">
+            {% for question in questions %}
+            {% set q_idx = loop.index %}
+            <div class="card border-0 shadow-sm rounded-4 mb-4 p-4">
+                <h5 class="fw-bold text-dark mb-4">
+                    {{ q_idx }}. 
+                    <span class="text-kh">{{ question.kh_text }}</span>
+                    <span class="text-en">{% if question.en_text %}{{ question.en_text }}{% else %}{{ question.kh_text }}{% endif %}</span>
+                </h5>
+                
+                {% for opt_idx, option in enumerate(question.options) %}
+                <div class="form-check custom-checkbox mb-3 p-3 rounded-3 border transition-all 
+                    {% if saved_answers.get('q' ~ q_idx ~ '_opt' ~ opt_idx) == '1' %}
+                        bg-primary bg-opacity-10 border-primary
+                    {% else %}
+                        bg-white border-light-subtle
+                    {% endif %}">
+                    
+                    <input class="form-check-input ms-1" type="checkbox" name="q{{ q_idx }}_opt{{ opt_idx }}" value="1" 
+                           id="q{{ q_idx }}_{{ opt_idx }}" {% if saved_answers.get('q' ~ q_idx ~ '_opt' ~ opt_idx) == '1' %}checked{% endif %}
+                           onchange="toggleActive(this)">
+                    
+                    <label class="form-check-label ms-3 fw-medium cursor-pointer" for="q{{ q_idx }}_{{ opt_idx }}">
+                        <span class="text-kh">{{ option.text }}</span>
+                        <span class="text-en">{% if option.en_text %}{{ option.en_text }}{% else %}{{ option.text }}{% endif %}</span>
+                    </label>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+
+            <div class="fixed-bottom p-3 text-center" style="background: rgba(255,255,255,0.8); backdrop-filter: blur(10px);">
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm hover-lift">
+                    <i class="fa-solid fa-paper-plane me-2"></i> Save Answers
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function toggleActive(el) {
+        const container = el.closest('.custom-checkbox');
+        el.checked ? container.classList.add('bg-primary', 'bg-opacity-10', 'border-primary') 
+                   : container.classList.remove('bg-primary', 'bg-opacity-10', 'border-primary');
+    }
+</script>
+{% endblock %}

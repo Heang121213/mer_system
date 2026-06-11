@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="/" class="text-decoration-none text-muted mb-3 d-inline-block hover-text-primary">
+        <i class="fa-solid fa-arrow-left me-1"></i> 
+        <span class="text-kh">ត្រឡប់ទៅទំព័រដើម</span>
+        <span class="text-en">Back to Dashboard</span>
+    </a>
+    <h2 class="fw-bold text-dark d-flex align-items-center">
+        <i class="fa-solid fa-folder-open text-success me-3 fs-3"></i> 
+        {{ plan.name }}
+    </h2>
+    <p class="text-muted ms-5">{{ plan.description }}</p>
+</div>
+
+<div class="row mb-5 ms-1">
+    <div class="col-md-4 col-lg-3 px-0">
+        <div class="card border-0 shadow-sm rounded-4 p-3 d-flex flex-row align-items-center bg-white">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 54px; height: 54px; font-size: 1.4rem;">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+                <p class="text-muted mb-0 small fw-medium text-uppercase tracking-wide">
+                    <span class="text-kh">មាតាបិតាសរុប</span>
+                    <span class="text-en">Total Parents</span>
+                </p>
+                <h3 class="fw-bold mb-0 text-dark">
+                    {{ parent_count }} 
+                    <span class="fs-6 fw-normal text-muted">
+                        <span class="text-kh">នាក់</span>
+                        <span class="text-en">People</span>
+                    </span>
+                </h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="fw-bold text-dark mb-4 ms-1">
+    <span class="text-kh">ម៉ឺនុយគ្រប់គ្រង</span>
+    <span class="text-en">Management Menu</span>
+</h4>
+
+<div class="row g-4 ms-0">
+    
+    <div class="col-md-4 col-lg-3 px-2">
+        <a href="/parents?plan_id={{ plan.id }}" class="text-decoration-none">
+            <div class="card h-100 rounded-4 p-4 hover-lift bg-white border-0 shadow-sm">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-info bg-opacity-10 text-info rounded-3 d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                        <i class="fa-solid fa-address-book fs-4"></i>
+                    </div>
+                    <h6 class="fw-bold text-dark mb-0 lh-base">
+                        <span class="text-kh">បញ្ជីមាតាបិតា</span>
+                        <span class="text-en">Parents Directory</span>
+                        <br>
+                        <small class="text-muted fw-normal">
+                            <span class="text-kh">មើលទិន្នន័យមាតាបិតា</span>
+                            <span class="text-en">View Parents</span>
+                        </small>
+                    </h6>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4 col-lg-3 px-2">
+        <a href="/add_parent/{{ plan.id }}" class="text-decoration-none">
+            <div class="card h-100 rounded-4 p-4 hover-lift bg-white border-0 shadow-sm">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-success bg-opacity-10 text-success rounded-3 d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                        <i class="fa-solid fa-user-plus fs-4"></i>
+                    </div>
+                    <h6 class="fw-bold text-dark mb-0 lh-base">
+                        <span class="text-kh">បន្ថែមមាតាបិតា</span>
+                        <span class="text-en">Add New Parent</span>
+                        <br>
+                        <small class="text-muted fw-normal">
+                            <span class="text-kh">ចុះឈ្មោះមាតាបិតាថ្មី</span>
+                            <span class="text-en">Register Parent</span>
+                        </small>
+                    </h6>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4 col-lg-3 px-2">
+        <a href="/select_parent_pre?plan_id={{ plan.id }}" class="text-decoration-none">
+            <div class="card h-100 rounded-4 p-4 hover-lift bg-white border-0 shadow-sm">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-3 d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                        <i class="fa-solid fa-file-signature fs-4"></i>
+                    </div>
+                    <h6 class="fw-bold text-dark mb-0 lh-base">
+                        <span class="text-kh">តេស្តមុន/ក្រោយ</span>
+                        <span class="text-en">Pre & Post Tests</span>
+                        <br>
+                        <small class="text-muted fw-normal">
+                            <span class="text-kh">វាយតម្លៃចំណេះដឹង</span>
+                            <span class="text-en">Assessments</span>
+                        </small>
+                    </h6>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4 col-lg-3 px-2">
+        <a href="/all_summaries?plan_id={{ plan.id }}" class="text-decoration-none">
+            <div class="card h-100 rounded-4 p-4 hover-lift bg-white border-0 shadow-sm">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-danger bg-opacity-10 text-danger rounded-3 d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                        <i class="fa-solid fa-chart-pie fs-4"></i>
+                    </div>
+                    <h6 class="fw-bold text-dark mb-0 lh-base">
+                        <span class="text-kh">របាយការណ៍សង្ខេប</span>
+                        <span class="text-en">Summary Reports</span>
+                        <br>
+                        <small class="text-muted fw-normal">
+                            <span class="text-kh">មើលលទ្ធផលសរុប</span>
+                            <span class="text-en">View Progress Results</span>
+                        </small>
+                    </h6>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4 col-lg-3 px-2">
+        <a href="/question_analysis?plan_id={{ plan.id }}" class="text-decoration-none">
+            <div class="card h-100 rounded-4 p-4 hover-lift bg-white border-0 shadow-sm">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-warning bg-opacity-10 text-warning rounded-3 d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                        <i class="fa-solid fa-list-check fs-4"></i>
+                    </div>
+                    <h6 class="fw-bold text-dark mb-0 lh-base">
+                        <span class="text-kh">វិភាគសំណួរតេស្ត</span>
+                        <span class="text-en">Item Analysis</span>
+                        <br>
+                        <small class="text-muted fw-normal">
+                            <span class="text-kh">ស្ថិតិចម្លើយ</span>
+                            <span class="text-en">Question Stats</span>
+                        </small>
+                    </h6>
+                </div>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+<style>
+    .hover-lift { 
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1); 
+    }
+    .hover-lift:hover { 
+        transform: translateY(-4px); 
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01) !important; 
+    }
+    .tracking-wide {
+        letter-spacing: 0.05em;
+    }
+    .hover-text-primary:hover {
+        color: #0d6efd !important;
+    }
+</style>
+{% endblock %}

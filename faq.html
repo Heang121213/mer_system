@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center mb-5">
+        <h1><i class="fas fa-question-circle text-success"></i> Frequently Asked Questions</h1>
+        <p>Everything you need to know about our Parent Management System</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="nature-card card p-4 mb-3">
+            <h5><i class="fas fa-question text-success"></i> How do I add a new parent?</h5>
+            <p>Click on "Add Parent" in the navigation menu, fill in the parent's information, and upload any required documents.</p>
+        </div>
+        
+        <div class="nature-card card p-4 mb-3">
+            <h5><i class="fas fa-question text-success"></i> What types of tests are available?</h5>
+            <p>We offer three tests: Pre-Test (baseline knowledge), Post-Test (after training), and Summary Test (final assessment).</p>
+        </div>
+        
+        <div class="nature-card card p-4 mb-3">
+            <h5><i class="fas fa-question text-success"></i> How are test scores calculated?</h5>
+            <p>Each test has 5 multiple-choice questions. Each correct answer earns 1 point, for a maximum score of 5.</p>
+        </div>
+        
+        <div class="nature-card card p-4 mb-3">
+            <h5><i class="fas fa-question text-success"></i> Can I upload multiple files for a parent?</h5>
+            <p>Yes! You can upload multiple documents including ID cards, consent forms, and any other relevant files.</p>
+        </div>
+        
+        <div class="nature-card card p-4 mb-3">
+            <h5><i class="fas fa-question text-success"></i> Where is my data stored?</h5>
+            <p>All data is stored locally in an SQLite database on your computer. File uploads are stored in the /uploads folder.</p>
+        </div>
+        
+        <div class="nature-card card p-4 mb-3">
+            <h5><i class="fas fa-question text-success"></i> How do I view progress reports?</h5>
+            <p>Click on "Parents List", select a parent, and then click "View Summary Report" to see their test history and improvement.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

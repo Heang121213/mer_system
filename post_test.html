@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        
+        <div class="mb-4">
+            <a href="{% if parent.plan_id %}/plan/{{ parent.plan_id }}{% else %}/{% endif %}" class="text-decoration-none text-muted mb-3 d-inline-block hover-text-success">
+                <i class="fa-solid fa-arrow-left me-1"></i> 
+                <span class="text-kh">ត្រឡប់ក្រោយ</span>
+                <span class="text-en">Back</span>
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden bg-success text-white">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex align-items-center mb-2">
+                    <i class="fa-solid fa-file-circle-check fs-2 me-3"></i>
+                    <h2 class="fw-bold mb-0">
+                        <span class="text-kh">តេស្តក្រោយវគ្គបណ្តុះបណ្តាល</span>
+                        <span class="text-en">Post-Training Test</span>
+                    </h2>
+                </div>
+                <hr class="border-light opacity-25 my-3">
+                <div class="d-flex gap-4 fw-medium fs-6 opacity-75">
+                    <span>
+                        <i class="fa-regular fa-user me-1"></i> 
+                        <span class="text-kh">ឈ្មោះ:</span><span class="text-en">Name:</span> {{ parent.name }}
+                    </span>
+                    <span>
+                        <i class="fa-solid fa-venus-mars me-1"></i> 
+                        <span class="text-kh">ភេទ:</span><span class="text-en">Gender:</span> {{ parent.gender or '-' }}
+                    </span>
+                    <span><i class="fa-solid fa-hashtag me-1"></i> ID: {{ parent.id }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-success border-0 bg-success bg-opacity-10 text-success-emphasis rounded-4 mb-4 p-4 d-flex align-items-start">
+            <i class="fa-solid fa-circle-info fs-5 me-3 mt-1"></i>
+            <div>
+                <h6 class="fw-bold mb-1">
+                    <span class="text-kh">ការណែនាំ៖</span>
+                    <span class="text-en">Instructions:</span>
+                </h6>
+                <p class="mb-0 small">
+                    <span class="text-kh">សូមអានសំណួរនីមួយៗឱ្យបានច្បាស់ រួចជ្រើសរើសចម្លើយដែលត្រឹមត្រូវ។ សំណួរខ្លះអាចមានចម្លើយត្រូវលើសពីមួយ។</span>
+                    <span class="text-en">Please read each question carefully and select the correct answers. Some questions may have more than one correct answer.</span>
+                </p>
+            </div>
+        </div>
+
+        <form method="POST">
+            <div class="row g-4">
+                {% for question in questions %}
+                {% set q_idx = loop.index %}
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm rounded-4 h-100">
+                        <div class="card-header bg-light border-bottom-0 pt-4 pb-3 px-4 rounded-top-4">
+                            <h5 class="fw-bold text-dark mb-0 lh-base">
+                                {{ q_idx }}. 
+                                <span class="text-kh">{{ question.kh_text }}</span>
+                                <span class="text-en">{{ question.en_text }}</span>
+                            </h5>
+                        </div>
+                        <div class="card-body p-4 px-4 pt-2">
+                            {% for opt_idx, option in enumerate(question.options) %}
+                            <div class="form-check custom-checkbox mb-3 p-3 rounded-3 border {% if saved_answers.get('q' ~ q_idx ~ '_opt' ~ opt_idx) == '1' %}bg-success bg-opacity-10 border-success{% else %}bg-white border-light-subtle{% endif %}">
+                                <input class="form-check-input ms-1 mt-1" type="checkbox" 
+                                       name="q{{ q_idx }}_opt{{ opt_idx }}" 
+                                       value="1" 
+                                       id="post_q{{ q_idx }}_{{ opt_idx }}"
+                                       style="transform: scale(1.2);"
+                                       {% if saved_answers.get('q' ~ q_idx ~ '_opt' ~ opt_idx) == '1' %}checked{% endif %}>
+                                <label class="form-check-label ms-2 text-dark fw-medium w-100 cursor-pointer" for="post_q{{ q_idx }}_{{ opt_idx }}">
+                                    {{ option.text }}
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="card border-0 shadow-sm rounded-4 mt-4 p-4 text-center bg-white sticky-bottom" style="bottom: 20px; z-index: 100;">
+                <button type="submit" class="btn btn-success btn-lg px-5 py-3 fw-bold rounded-pill shadow-sm text-white">
+                    <i class="fa-solid fa-paper-plane me-2"></i> 
+                    <span class="text-kh">រក្សាទុកចម្លើយ</span>
+                    <span class="text-en">Save Answers</span>
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<style>
+    .custom-checkbox { transition: all 0.2s ease; cursor: pointer; }
+    .custom-checkbox:hover { border-color: #198754 !important; background-color: #f8fafc; }
+    .cursor-pointer { cursor: pointer; }
+</style>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-header bg-success text-white rounded-top-4">
+        <h3 class="mb-0"><i class="fas fa-chart-bar me-2"></i> របាយការណ៍សង្ខេបទាំងអស់</h3>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="padding: 15px;">ឈ្មោះ</th>
+                        <th style="padding: 15px;">តេស្តមុនវគ្គ</th>
+                        <th style="padding: 15px;">តេស្តក្រោយវគ្គ</th>
+                        <th style="padding: 15px;">តេស្តសង្ខេប</th>
+                        <th style="padding: 15px;">ការកែលម្អ</th>
+                        <th style="padding: 15px;">សកម្មភាព</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for summary in summaries %}
+                    <tr>
+                        <td style="padding: 12px 15px; font-weight: 600;">{{ summary.parent.name }}</td>
+                        <td style="padding: 12px 15px;">
+                            {% if summary.pre_score %}
+                                <span class="badge bg-primary">{{ summary.pre_score }}/48</span>
+                                <small class="text-muted">({{ (summary.pre_score/48*100)|int }}%)</small>
+                            {% else %}
+                                <span class="badge bg-secondary">មិនទាន់ប្រលង</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 12px 15px;">
+                            {% if summary.post_score %}
+                                <span class="badge bg-success">{{ summary.post_score }}/48</span>
+                                <small class="text-muted">({{ (summary.post_score/48*100)|int }}%)</small>
+                            {% else %}
+                                <span class="badge bg-secondary">មិនទាន់ប្រលង</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 12px 15px;">
+                            {% if summary.summary_score %}
+                                <span class="badge bg-warning">{{ summary.summary_score }}/48</span>
+                            {% else %}
+                                <span class="badge bg-secondary">មិនទាន់ប្រលង</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 12px 15px;">
+                            {% if summary.pre_score and summary.post_score %}
+                                {% set improvement = summary.post_score - summary.pre_score %}
+                                {% if improvement > 0 %}
+                                    <span class="text-success">+{{ improvement }}</span>
+                                {% elif improvement == 0 %}
+                                    <span class="text-info">0</span>
+                                {% else %}
+                                    <span class="text-danger">{{ improvement }}</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 12px 15px;">
+                            <a href="/parent/{{ summary.parent.id }}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-eye"></i> មើល
+                            </a>
+                            <a href="/summary_report/{{ summary.parent.id }}" class="btn btn-sm btn-outline-info">
+                                <i class="fas fa-chart-bar"></i> របាយការណ៍
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
